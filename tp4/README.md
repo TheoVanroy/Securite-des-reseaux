@@ -9,7 +9,7 @@ quand l'attaque réussit (voir la dernière capture).
 
 ---
 
-## Mission 1 — Se connecter en admin sans son mot de passe (SQLi) ✅
+## Mission 1 — Se connecter en admin sans son mot de passe (SQLi)
 
 Le login construit, côté serveur, une requête du genre
 `… WHERE email = '<saisie>' AND password = '<hash>'`. J'injecte dans l'email :
@@ -31,7 +31,7 @@ connecté en **admin** sans mot de passe (un login normal renverrait 401). Défi
 
 ---
 
-## Mission 2 — Lire plus que la boutique n'affiche (UNION) ✅
+## Mission 2 — Lire plus que la boutique n'affiche (UNION)
 
 La recherche produit passe `q` dans la requête SQL. En cassant volontairement le **nombre de
 colonnes**, l'appli renvoie une erreur SQLite qui révèle le SGBD et le nombre de colonnes, puis un
@@ -57,7 +57,7 @@ J'ai aussi lancé **sqlmap** en renfort :
 
 ---
 
-## Mission 3 — Faire exécuter mon code chez un autre (XSS) ✅
+## Mission 3 — Faire exécuter mon code chez un autre (XSS)
 
 Le champ de recherche réinjecte `q` **sans l'échapper** dans le DOM. Avec le payload
 `<iframe src="javascript:alert(\`xss\`)">`, mon code **s'exécute** dans la page (pop-up « xss ») →

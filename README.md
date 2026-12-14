@@ -1,4 +1,4 @@
-# 🛡️ Sécurité des réseaux — Travaux pratiques
+# Sécurité des réseaux — Travaux pratiques
 
 **EPHEC — BAC 3** · **Vanroy Théo** (`HE202534`)
 
@@ -6,7 +6,7 @@ Recueil de mes TP du cours de sécurité des réseaux : OSINT, reconnaissance, a
 web et exploitation. Chaque dossier contient un **README** (mécanisme → preuve → défense) et **mes
 captures d'écran** prises pendant le TP.
 
-> ⚠️ **Cadre.** Tous les TP ont été réalisés sur mon poste en **WSL (Ubuntu) + Docker + Chrome**,
+> **Cadre.** Tous les TP ont été réalisés sur mon poste en **WSL (Ubuntu) + Docker + Chrome**,
 > contre des **cibles de laboratoire volontairement vulnérables et isolées** (conteneurs Docker,
 > adresses privées / `localhost`). **Aucune action n'a visé un système réel ou un tiers.** Le seul
 > domaine public touché (TP1) l'a été en **OSINT passif** — lecture de DNS public uniquement.
@@ -14,7 +14,7 @@ captures d'écran** prises pendant le TP.
 
 ---
 
-## 📚 Les TP
+## Les TP
 
 | # | TP | Thème | Points clés | Outils |
 |---|----|-------|-------------|--------|
@@ -30,19 +30,19 @@ captures d'écran** prises pendant le TP.
 
 ---
 
-## 🧩 Le fil rouge
+## Le fil rouge
 
 Un même principe revient d'un TP à l'autre : **ne jamais faire confiance par défaut**.
 
 - **Une donnée fournie par le client n'est pas une instruction** (SQLi, XSS) ni une preuve d'identité
-  (IDOR, mass assignment).
+ (IDOR, mass assignment).
 - **Un protocole sans authentification se laisse imiter** (ARP, DNS) ou **épuiser** (SYN flood).
 - **Ce qui défend** est presque toujours la base : **vérifier l'origine**, **chiffrer**, **segmenter**,
-  **appliquer le moindre privilège**, **patcher**, et ajouter la **MFA**.
+ **appliquer le moindre privilège**, **patcher**, et ajouter la **MFA**.
 
 ---
 
-## 🗂️ Organisation d'un dossier de TP
+## Organisation d'un dossier de TP
 
 ```
 tpN/

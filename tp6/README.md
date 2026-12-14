@@ -11,7 +11,7 @@ qui va servir de rebond. Toute la chaîne est menée avec **Metasploit**, dans l
 
 ---
 
-## Mission 0 — Nommer le service exposé ✅
+## Mission 0 — Nommer le service exposé
 
 `nmap -sV -p61616 172.23.0.10` → **ActiveMQ OpenWire transport 5.17.3**.
 
@@ -25,7 +25,7 @@ Cette version mène directement à **CVE-2023-46604** (désérialisation OpenWir
 
 ---
 
-## Mission 1 — Obtenir une session (RCE non authentifiée) ✅
+## Mission 1 — Obtenir une session (RCE non authentifiée)
 
 L'exploit sert un fichier XML distant (via `FETCH_SRVHOST`) que la cible va charger (classe Spring),
 ce qui déclenche l'exécution de code. Payload `cmd/linux/http/x64/meterpreter/reverse_tcp`.
@@ -39,7 +39,7 @@ authentification.
 
 ---
 
-## Mission 2 — Router et scanner l'interne (pivot) ✅
+## Mission 2 — Router et scanner l'interne (pivot)
 
 Depuis la DMZ, `172.24.0.0/24` est **injoignable en direct** (segmentation). Mais la machine
 compromise est **dual-homed** : `post/multi/manage/autoroute` ajoute une **route vers 172.24.0.0/24
@@ -54,7 +54,7 @@ par la session**, puis un `portscan` **via le pivot** révèle le réseau intern
 
 ---
 
-## Mission 3 — Entrer sur le serveur interne + repérer le SUID ✅
+## Mission 3 — Entrer sur le serveur interne + repérer le SUID
 
 `auxiliary/scanner/ssh/ssh_login` (via la route) avec les identifiants fournis **`jump / jump3r!`**
 (mot de passe volontairement faible) → **shell `jump`** (`uid=1000`). J'ai alors deux sessions
@@ -65,7 +65,7 @@ et l'intrus anormal est **`/usr/bin/find`**.
 
 ---
 
-## Mission 4 — Monter root avec le SUID, lire la base ✅
+## Mission 4 — Monter root avec le SUID, lire la base
 
 Un binaire **SUID** s'exécute avec l'**euid de son propriétaire (root)**, et `find` sait lancer un
 programme avec `-exec` (méthode **GTFOBins**, `-p` garde les privilèges) :
@@ -79,18 +79,18 @@ find / -exec /bin/sh -p -c 'id; cat /etc/shadow' \;
 
 ![Root SUID + flag MySQL](captures/05-root-suid-mysql-flag.png)
 
-> 🚩 **`FLAG{deep_dive_db_access}`**
+> **`FLAG{deep_dive_db_access}`**
 
 ---
 
-## Mission 5 — Le service de flag ✅
+## Mission 5 — Le service de flag
 
 Depuis la session, `exec 3<>/dev/tcp/172.24.0.6/8080; cat <&3` (bash ouvre un socket brut) sort le
 **second flag** :
 
 ![Flag lateral movement](captures/06-flag-lateral-movement.png)
 
-> 🚩 **`FLAG{lateral_movement_success}`**
+> **`FLAG{lateral_movement_success}`**
 
 ---
 

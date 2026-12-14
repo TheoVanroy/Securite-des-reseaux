@@ -7,7 +7,7 @@ peut-il l'imiter ?*
 
 ---
 
-## Exercice 1 — ARP cache poisoning → MITM Telnet ✅
+## Exercice 1 — ARP cache poisoning → MITM Telnet
 
 **Hôtes :** A = victime `10.9.0.5`, B = `10.9.0.6`, M = attaquant `10.9.0.105`.
 
@@ -43,7 +43,7 @@ Telnet **en clair** : l'invite de login, les prompts `seed@…`, la sortie de `i
 
 ---
 
-## Exercice 2 — DNS cache poisoning ⚠️ (à finaliser)
+## Exercice 2 — DNS cache poisoning (à finaliser)
 
 **Hôtes :** user `10.9.0.5`, serveur DNS local `10.9.0.53`, attaquant qui sniffe le bridge.
 
@@ -69,7 +69,7 @@ récursion. **CIA menacé : Intégrité** (et Disponibilité si on redirige vers
 
 ---
 
-## Exercice 3 — SYN flood ✅
+## Exercice 3 — SYN flood
 
 **Hôtes :** victime `10.9.0.5` (`tcp_syncookies=0`, désactivé par le labo), user `10.9.0.6`.
 
@@ -78,9 +78,9 @@ le serveur alloue une structure d'état **dès le SYN**, avant même l'ACK du cl
 
 **Preuve — pendant le flood vs après.**
 - Pendant : `netstat | grep SYN_RECV` = **129** connexions semi-ouvertes → la connexion légitime
-  (`telnet 10.9.0.5 23`) **reste bloquée** (timeout).
+ (`telnet 10.9.0.5 23`) **reste bloquée** (timeout).
 - Après arrêt **et** avec `tcp_syncookies=1` : `SYN_RECV = 0`, et la connexion légitime **repasse**
-  (`Connected to 10.9.0.5`).
+ (`Connected to 10.9.0.5`).
 
 ![SYN flood SYN_RECV](captures/07-synflood-syn-recv.png)
 

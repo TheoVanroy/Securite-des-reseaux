@@ -18,7 +18,7 @@
 
 ---
 
-## Mission 1 — Regarder le panier d'un autre (IDOR) ✅
+## Mission 1 — Regarder le panier d'un autre (IDOR)
 
 Chaque panier porte un **identifiant**. Avec **mon** jeton, j'appelle `GET /rest/basket/1` — le panier
 d'un **autre** utilisateur — et le serveur répond **`status: success`** avec son contenu (`UserId: 1`).
@@ -31,7 +31,7 @@ d'un **autre** utilisateur — et le serveur répond **`status: success`** avec 
 
 ---
 
-## Mission 2 — Se connecter en admin (mot de passe faible + pas de rate limiting) ✅
+## Mission 2 — Se connecter en admin (mot de passe faible + pas de rate limiting)
 
 Le mot de passe admin est **faible** et il n'y a **aucune limitation** des tentatives. Une petite
 boucle teste une liste et tombe sur **`admin123`** → `HTTP 200`.
@@ -43,7 +43,7 @@ boucle teste une liste et tombe sur **`admin123`** → `HTTP 200`.
 
 ---
 
-## Mission 2b — Se fabriquer un compte admin (Mass Assignment) ✅
+## Mission 2b — Se fabriquer un compte admin (Mass Assignment)
 
 À l'inscription (`POST /api/Users`), j'ajoute le champ `"role":"admin"` dans le JSON. Le serveur le
 **recopie tel quel** → le compte créé (`id 25`) est **administrateur**.
@@ -56,7 +56,7 @@ boucle teste une liste et tombe sur **`admin123`** → `HTTP 200`.
 
 ---
 
-## Mission 3 — La commande qui me rembourse (logique métier) ✅
+## Mission 3 — La commande qui me rembourse (logique métier)
 
 L'écran interdit une quantité négative, mais l'API `PUT /api/BasketItems/1` **l'accepte** (`-100`).
 La même capture montre au passage une **erreur trop bavarde** (page d'erreur avec la **stacktrace**
@@ -70,7 +70,7 @@ Sequelize/SQLite complète).
 
 ---
 
-## Jeton de session forgé (JWT `alg:none`) ✅
+## Jeton de session forgé (JWT `alg:none`)
 
 Un JWT n'est que du **base64** (pas du chiffrement). Je forge un jeton avec en-tête `{"alg":"none"}`,
 l'e-mail `jwtn3d@juice-sh.op` et une **signature vide** — et l'application **l'accepte** (`whoami`
@@ -83,12 +83,12 @@ répond sans erreur).
 
 ---
 
-## Deux fautes de config — erreur bavarde (A10) + métriques exposées (A02) ✅
+## Deux fautes de config — erreur bavarde (A10) + métriques exposées (A02)
 
 - **A10 :** `GET /rest/qwertz` renvoie une page d'erreur qui divulgue un **chemin interne** (« Unexpected
-  path »). Une appli en prod ne montre pas sa plomberie.
+ path »). Une appli en prod ne montre pas sa plomberie.
 - **A02 :** `GET /metrics` sort les **métriques Prometheus** sans aucun contrôle d'accès — un endpoint
-  interne laissé exposé.
+ interne laissé exposé.
 
 ![Erreur + metrics](captures/08-error-metrics.png)
 

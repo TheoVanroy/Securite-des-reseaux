@@ -22,7 +22,7 @@ des adresses mail.
 
 - **Qui :** Jean Lefevre (CEO), Sophie Maes (Responsable IT), Karim Haddad (Développeur).
 - **Format e-mail déduit :** `initiale.nom@acme-be.example` → je peux reconstruire **toutes** les
-  adresses sans jamais les avoir eues.
+ adresses sans jamais les avoir eues.
 
 La page **Contact** me donne la personne qui paie les factures (et *quand*), et le **Blog** me dit
 quand le patron est injoignable autrement que par mail — deux cadeaux pour un fraudeur.
@@ -165,10 +165,10 @@ simple coup de fil sur un numéro connu casse la fraude au CEO) + la **MFA** sur
 ## Recommandations pour ACME
 
 1. **Anti-phishing / fraude au CEO** — MFA sur webmail + VPN, arrêter le mot de passe partagé
-   (webmail = VPN = session Windows), **double validation hors-bande** de tout virement « urgent ».
+ (webmail = VPN = session Windows), **double validation hors-bande** de tout virement « urgent ».
 2. **Métadonnées & fichiers publics** — nettoyer les métadonnées avant publication
-   (`exiftool -all=`, `mat2`), **désactiver l'autoindex** de `/files/`, supprimer `/interne-old/`.
+ (`exiftool -all=`, `mat2`), **désactiver l'autoindex** de `/files/`, supprimer `/interne-old/`.
 3. **Hygiène du site** — retirer les commentaires HTML internes, ne pas compter sur `robots.txt`
-   (il *indique* au lieu de protéger), passer le portail en **HTTPS**.
+ (il *indique* au lieu de protéger), passer le portail en **HTTPS**.
 
 *(Côté EPHEC, OSINT passif : passer **DMARC de `p=none` à `quarantine/reject`** réduit l'usurpation.)*
