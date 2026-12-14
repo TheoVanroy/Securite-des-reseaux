@@ -51,6 +51,3 @@ tpN/
 ```
 
 ---
-
-*Travaux réalisés dans le cadre du cursus EPHEC. Les cibles « ACME », les labos SEED et OWASP Juice
-Shop sont des environnements d'entraînement conçus pour être attaqués.*
