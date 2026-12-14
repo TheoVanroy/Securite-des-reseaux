@@ -4,7 +4,7 @@
 **Position :** mon poste **WSL (Ubuntu)** est l'hôte des deux réseaux Docker du labo —
 `acme_dmz 172.21.0.0/24` et `acme_lan 172.22.0.0/24` — donc j'ai un accès direct aux deux segments,
 **sans pare-feu entre les deux**. C'est justement ce qui est problématique (voir la synthèse).
-**Outils :** `nmap`/NSE, `smbclient`, client `mysql`, `nmap -sU`, `curl`.
+**Outils :** `nmap`/NSE, `smbclient`, client `mysql`, `snmpwalk`, `tshark`, `curl`.
 
 > Ma preuve d'identité `TP2 - HE202534` apparaît dans le `echo` en haut de chaque terminal capturé.
 
@@ -98,6 +98,41 @@ Avec le compte **root fourni**, j'explore la base `employees`.
 > pas de hash. **Lire ≠ contrôler.**
 > **Défense :** patcher (≥ 2.4.51) et durcir la config (`Require all denied` hors racine web).
 > *Vérif :* rejouer le traversal doit renvoyer **403/404**.
+
+---
+
+## 6. SNMP — lire le profil de l'équipement (community publique)
+
+Le port 161/UDP est ouvert (section 2) ; avec la *community* **`public`** — un secret partagé trivial —
+`snmpwalk` lit toute la carte d'identité de l'équipement.
+
+![Profil SNMP](captures/06-snmp-profil.png)
+
+- `snmpwalk -v2c -c public 172.22.0.14 1.3.6.1.2.1.1` → modèle **Cisco IOS ENUM-2901**, nom
+  **`enum-edge-router-01`**, contact **`noc@enum.lab`**, localisation **« HQ Datacenter - Rack 12 »**.
+- Autant de renseignements offerts à un attaquant : type de matériel, qui contacter, où il se trouve.
+
+> **Défense :** **SNMPv3** (authentification + chiffrement), une community non triviale, un filtrage
+> par IP. Une community « publique » n'est pas une protection.
+
+---
+
+## 7. La preuve réseau — la community en clair (PCAP)
+
+SNMP v2c envoie la community **en clair** sur le réseau. Je le prouve avec une capture `tshark` sur le
+bridge du LAN (30 s), pendant que je génère un `snmpwalk` et un scan `nmap -sS`.
+
+![Community SNMP en clair + paquet SYN](captures/07-pcap-community-snmp.png)
+
+- `tshark -r … -Y snmp -e snmp.community` → la community **`public`** apparaît **en clair** à chaque
+  échange `172.22.0.1 ↔ 172.22.0.14`.
+- `tshark -r … -Y 'tcp.flags.syn==1 && tcp.flags.ack==0'` → le **paquet SYN** du scan vers
+  `172.22.0.13:445` est lui aussi visible dans la capture.
+
+> **Oral / défense :** un observateur réseau lit la community **sans jamais voir mon terminal** → un
+> secret *plus long* n'y changerait rien (il reste en clair). La seule vraie parade est **SNMPv3**
+> (chiffrement). C'est l'illustration de « ce qui transite en clair » vs « ce que le chiffrement
+> protège ».
 
 ---
 

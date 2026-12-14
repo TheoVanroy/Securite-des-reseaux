@@ -33,13 +33,16 @@ connecté en **admin** sans mot de passe (un login normal renverrait 401). Défi
 
 ## Mission 2 — Lire plus que la boutique n'affiche (UNION)
 
-La recherche produit passe `q` dans la requête SQL. En cassant volontairement le **nombre de
-colonnes**, l'appli renvoie une erreur SQLite qui révèle le SGBD et le nombre de colonnes, puis un
-**UNION SELECT** sur la table `Users` sort les e-mails + hash de tous les comptes.
+La recherche produit passe `q` dans une requête SQL. Je casse d'abord volontairement le **nombre de
+colonnes** : l'appli renvoie `SQLITE_ERROR: SELECTs … do not have the same number of result columns`
+→ elle m'avoue qu'il en faut un nombre précis. Avec le bon compte, un **UNION SELECT** sur la table
+`Users` fait sortir les e-mails + hash de **tous** les comptes.
 
-C'est cette extraction qui fait passer le défi **User Credentials** (« retrieve all user credentials
-via SQL injection ») à *solved*, en même temps que **Error Handling** — les deux toasts verts sont
-visibles à la capture suivante, et les deux défis comptent dans le score board final.
+![Extraction UNION](captures/05-union-extraction.png)
+
+**Résultat :** `… UNION SELECT 1,email,password,4,5,6,7,8,9,10 FROM Users--` → **25 utilisateurs**
+(e-mail + hash MD5), dont `admin@juice-sh.op : 0192023a7bbd73250516f069df18b500`. C'est cette
+extraction manuelle qui résout le défi **User Credentials**.
 
 J'ai aussi lancé **sqlmap** en renfort :
 
@@ -71,6 +74,16 @@ Handling* passés en vert.
 > s'exécute **chez un autre** (l'admin qui ouvre la liste des utilisateurs), sans qu'il clique sur rien.
 > **Défense :** **encoder la sortie selon le contexte** (HTML/attribut/JS), en appui **CSP** et cookies
 > **HttpOnly/SameSite**. Les frameworks encodent par défaut — on ne désactive pas.
+
+**La variante stockée — démontrée.** Je crée un compte dont l'**e-mail** contient le payload
+(`POST /api/Users` — ce que le formulaire refuserait, mais que l'API accepte). Quand l'**admin** ouvre
+la liste des utilisateurs (`/#/administration`), le code **s'exécute dans SON navigateur** : la pop-up
+`xss-stored` apparaît côté admin, sans qu'il ait cliqué sur quoi que ce soit.
+
+![XSS stockée chez l'admin](captures/06-stored-xss.png)
+
+> **DOM (réfléchie) vs stockée :** la DOM ne touchait que **ma** page ; la stockée frappe **un autre
+> utilisateur** (l'admin) via une donnée **persistée en base**. C'est ce qui la rend plus dangereuse.
 
 ---
 
