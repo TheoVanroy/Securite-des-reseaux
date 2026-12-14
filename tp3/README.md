@@ -43,26 +43,39 @@ Telnet **en clair** : l'invite de login, les prompts `seed@…`, la sortie de `i
 
 ---
 
-## Exercice 2 — DNS cache poisoning (à finaliser)
+## Exercice 2 — DNS cache poisoning
 
 **Hôtes :** user `10.9.0.5`, serveur DNS local `10.9.0.53`, attaquant qui sniffe le bridge.
 
 **Principe :** l'attaquant **sniffe** la requête récursive du serveur DNS et **injecte une fausse
-réponse plus rapide** que la vraie (il recopie le `txn id`, le labo fige le port source et désactive
-DNSSEC pour rendre l'attaque facile). Résultat visé : le user résout `www.example.net` vers l'**IP de
-l'attaquant** au lieu de la vraie.
+réponse plus rapide** que la vraie (il recopie le `txn id` et le port source lus dans la requête, et
+le labo désactive DNSSEC pour rendre l'attaque facile). Résultat visé : le user résout
+`www.example.net` vers l'**IP de l'attaquant** au lieu de la vraie.
 
-**État capturé — le "avant" est correct :** `dig www.example.net @10.9.0.53` renvoie les **vraies**
-IP (`104.20.21.8`, `172.66.175.59`), et le dump du cache BIND est sain.
+**Avant — résolution légitime.** `dig www.example.net @10.9.0.53` renvoie les **vraies** IP
+(`104.20.21.8`, `172.66.175.59`). Cette capture montre aussi la **limite** que j'ai dû corriger : le
+PoC `dns_sniff_spoof.py` a son interface de sniff **codée en dur** (`iface='br-38b1b8105a8e'`), qui
+correspond à une autre machine → Scapy lève `OSError: No such device`.
 
 ![DNS avant + limite](captures/06-dns-avant-et-limite.png)
 
-> **Limite rencontrée (vraie trouvaille) :** le PoC fourni `dns_sniff_spoof.py` a l'**interface de
-> sniff codée en dur** (`iface='br-38b1b8105a8e'`), qui correspond à *une autre* machine. Sur mon
-> poste, la bonne bridge Docker est **`br-c22f5cf3d94e`** (trouvée avec
-> `ip -o -4 addr show | awk '/10\.9\.0\.1\//{print $2}'`). Tant que le script n'est pas édité avec la
-> bonne interface, Scapy lève `OSError: No such device`. → il faut **corriger l'`iface` puis relancer**
-> pour obtenir la réponse empoisonnée (`www.example.net → IP attaquant` + faux NS).
+**Le correctif.** La bridge Docker du réseau `10.9.0.0/24` **change à chaque `docker compose up`**. Je
+la détecte et je patche le script automatiquement avant de lancer l'attaque :
+
+```bash
+BR=$(ip -o -4 addr show | awk '/10\.9\.0\.1\//{print $2}')
+sed -i "s/iface='[^']*'/iface='$BR'/" volumes/dns_sniff_spoof.py
+```
+
+**Après — résolution empoisonnée.** Le spoofer tourne (`Sent 1 packets`), le cache est vidé
+(`rndc flush`), et le user résout désormais `www.example.net` vers **`10.0.2.5`** (l'attaquant) :
+
+![DNS après poisoning](captures/08-dns-apres-poisoning.png)
+
+- **ANSWER :** `www.example.net A 10.0.2.5`
+- **AUTHORITY / ADDITIONAL :** faux `ns1/ns2.example.net` → `1.2.3.4` / `5.6.7.8`. Via ces faux NS,
+  c'est **toute la zone `example.net`** qui peut être détournée (pas seulement `www`), et le TTL de
+  259200 s (3 jours) garde la victime trompée longtemps.
 
 **Défense :** **DNSSEC** (réponses signées), **randomiser le port source + le txn id**, limiter la
 récursion. **CIA menacé : Intégrité** (et Disponibilité si on redirige vers un faux service).
