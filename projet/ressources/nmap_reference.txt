@@ -1,0 +1,11 @@
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-12-09 15:43 +0000
+Nmap scan report for 172.30.0.20
+Host is up (0.0000040s latency).
+Not shown: 997 closed tcp ports (reset)
+PORT     STATE    SERVICE
+22/tcp   open     ssh
+80/tcp   open     http
+3306/tcp filtered mysql
+MAC Address: 9A:22:25:F8:93:91 (Unknown)
+
+Nmap done: 1 IP address (1 host up) scanned in 1.34 seconds

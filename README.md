@@ -30,6 +30,21 @@ captures d'écran** prises pendant le TP.
 
 ---
 
+## Le projet : concevoir l'examen
+
+**[`projet/`](projet/)** — projet de groupe réalisé avec **Diego Ducamp** : concevoir l'examen du cours
+(2 h, **sans Internet**, sur une VM d'examen), à partir de ce qui a été vu en TP.
+
+- **Énoncé** ([PDF](projet/Examen_SecuReseaux_enonce.pdf)) : images Docker et outils de la VM, allowlist du
+  pare-feu (`deny by default`), puis 5 exercices + un QCM qui couvrent les **6 séances**, et un **Ex6 bonus**
+  blue team (lecture d'une capture, ATT&CK, D3FEND).
+- **Corrigé et grille de correction** ([PDF](projet/Examen_SecuReseaux_corrige.pdf)) : réponses types,
+  barème (explication ≈ 60 % des points) et fiche technique des cibles.
+- **Ressources** : la capture `incident.pcapng` de l'Ex6, son empreinte SHA-256 et le
+  [script](projet/ressources/generer_incident.sh) qui la régénère dans un labo Docker jetable.
+
+---
+
 ## Le fil rouge
 
 Un même principe revient d'un TP à l'autre : **ne jamais faire confiance par défaut**.
