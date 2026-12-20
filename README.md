@@ -24,9 +24,7 @@ captures d'écran** prises pendant le TP.
 | 4 | [**Sécurité web (1)**](tp4/) | Injections | SQLi (login + UNION), XSS DOM | curl, sqlmap, Juice Shop |
 | 5 | [**Sécurité web (2)**](tp5/) | Contrôle d'accès | IDOR, mass assignment, JWT `alg:none` | curl, Juice Shop (CTF) |
 | 6 | [**Exploitation & post-exploitation**](tp6/) | Chaîne d'intrusion | RCE → pivot → escalade root → 2 flags | Metasploit |
-| 7 | *Blue team / forensic* | *(à venir)* | Analyse PCAP, MITRE / D3FEND | tshark, capinfos |
-
-> **TP7** est en cours et sera ajouté ici une fois terminé.
+| 7 | [**Blue team / forensic**](tp7/) | Défendre (D3FEND) | Analyse PCAP, tactique ATT&CK, parades D3FEND (Colonial, NotPetya) | tshark, D3FEND |
 
 ---
 
